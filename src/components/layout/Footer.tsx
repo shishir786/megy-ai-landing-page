@@ -9,20 +9,24 @@ export function Footer() {
     <footer ref={sectionRef} className="py-24 border-t border-white/[0.05] relative overflow-hidden bg-transparent">
       <div className="container mx-auto px-8 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 reveal">
+
+          {/* Logo Section */}
           <div className="flex flex-col items-start gap-4">
             <div className="flex items-center gap-3">
-              <span className="material-symbols-outlined text-primary text-3xl font-light">
+              <span className="material-symbols-outlined text-[#F4D06F] text-2xl">
                 auto_awesome
               </span>
-              <span className="font-display text-2xl tracking-[0.25em] text-white font-bold uppercase">
-                Megy AI
+              <span className="font-mono text-2xl tracking-[0.2em] text-white font-bold uppercase">
+                MEGY AI
               </span>
             </div>
-            <p className="text-slate-500 text-xs tracking-widest uppercase font-bold pl-1">
-              Megy AI v4.0
+            <p className="text-slate-500 text-[10px] tracking-[0.3em] uppercase font-bold pl-1 font-mono">
+              MEGY AI V4.0
             </p>
           </div>
-          <div className="flex gap-8 text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">
+
+          {/* Links */}
+          <div className="flex gap-12 text-[10px] uppercase tracking-[0.25em] text-slate-500 font-bold font-mono">
             <a href="#" className="hover:text-primary transition-colors">
               Manifesto
             </a>
@@ -33,9 +37,16 @@ export function Footer() {
               Megy AI Contact
             </a>
           </div>
-          <div className="text-slate-600 text-[10px] font-mono">
+
+          {/* Copyright */}
+          <div className="text-slate-600 text-[10px] font-mono tracking-widest uppercase">
             © 2024 PRECISION • DIVINITY • MEGY AI
           </div>
+        </div>
+
+        {/* Floating 'N' Logo (Bottom Left) */}
+        <div className="absolute bottom-8 left-8 hidden xl:flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-white/5 text-slate-500 font-mono text-xs">
+            N
         </div>
       </div>
     </footer>

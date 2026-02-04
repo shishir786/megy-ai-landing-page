@@ -5,6 +5,7 @@ import { Membership } from "@/components/sections/Membership";
 import { Referral } from "@/components/sections/Referral";
 import { Ecosystem } from "@/components/sections/Ecosystem";
 import { Reservation } from "@/components/sections/Reservation";
+import { FoundingMember } from "@/components/sections/FoundingMember";
 import { Starfield } from "@/components/background/Starfield";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <Referral />
       <Ecosystem />
       <Reservation />
+      <FoundingMember />
       <Footer />
     </main>
   );

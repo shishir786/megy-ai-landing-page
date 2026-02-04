@@ -15,11 +15,11 @@ export function Footer() {
                 auto_awesome
               </span>
               <span className="font-display text-2xl tracking-[0.25em] text-white font-bold uppercase">
-                Astra
+                Megy AI
               </span>
             </div>
             <p className="text-slate-500 text-xs tracking-widest uppercase font-bold pl-1">
-              Oracle System v4.0
+              Megy AI v4.0
             </p>
           </div>
           <div className="flex gap-8 text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">
@@ -30,11 +30,11 @@ export function Footer() {
               Terms of Eternity
             </a>
             <a href="#" className="hover:text-primary transition-colors">
-              Oracle Contact
+              Megy AI Contact
             </a>
           </div>
           <div className="text-slate-600 text-[10px] font-mono">
-            © 2024 PRECISION • DIVINITY
+            © 2024 PRECISION • DIVINITY • MEGY AI
           </div>
         </div>
       </div>

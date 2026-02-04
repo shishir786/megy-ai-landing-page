@@ -3,13 +3,13 @@ import Link from "next/link";
 export function Navbar() {
   return (
     <nav className="fixed top-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-background-dark/60 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+      <div className="max-w-7xl mx-auto py-5 flex justify-between items-center">
         <div className="flex items-center gap-3">
           <span className="material-symbols-outlined text-primary text-3xl font-light">
             auto_awesome
           </span>
           <span className="font-display text-2xl tracking-[0.25em] text-white font-bold uppercase">
-            Astra
+            Megy AI
           </span>
         </div>
         <div className="hidden lg:flex items-center gap-12 text-[11px] uppercase tracking-[0.4em] font-bold text-slate-400">

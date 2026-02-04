@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #D4AF37;
+  --color-gold-light: #F9F1D1;
+  --color-gold-dark: #996515;
+  --color-background-dark: #050505;
+  --color-glass-border: rgba(212, 175, 55, 0.2);
+
+  --font-display: var(--font-playfair), serif;
+  --font-sans: var(--font-jakarta), sans-serif;
+
+  --radius-3xl: 2rem;
+  --radius-4xl: 3rem;
+}
+
+:root {
+  --gold-gradient: linear-gradient(
+    135deg,
+    #f9f1d1 0%,
+    #d4af37 50%,
+    #996515 100%
+  );
+  --radiant-glow: 0 0 40px 10px rgba(212, 175, 55, 0.4),
+    0 0 100px 20px rgba(212, 175, 55, 0.15);
+  --nebula-indigo: rgba(26, 11, 46, 0.6);
+  --nebula-gold: rgba(212, 175, 55, 0.1);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.star-twinkle {
+  animation: twinkle var(--duration, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.celestial-bg {
+  background-color: #020202;
+  background-image: radial-gradient(
+      circle at 15% 20%,
+      var(--nebula-indigo) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      var(--nebula-gold) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(15, 5, 25, 0.5) 0%,
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+.text-gold-gradient {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: var(--gold-gradient);
+}
+
+.ultra-glass {
+  background: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.card-container-3d {
+  perspective: 2000px;
+  width: 380px;
+  height: 580px;
+  position: relative;
+}
+
+.card-inner-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.card-container-3d:hover .card-inner-3d {
+  transform: rotatey(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 2rem;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: var(--radiant-glow);
+}
+
+.card-back {
+  transform: rotatey(180deg);
+  background: #08080a;
+}
+
+.card-front {
+  background: #08080a;
+}
+
+.flower-of-life-glow {
+  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+}
+
+.gold-ingot {
+  background: linear-gradient(
+    135deg,
+    #ffd700 0%,
+    #d4af37 40%,
+    #b8860b 100%
+  );
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.sacred-pattern-overlay {
+  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBYcn57GGu_ykNnqJjmTd66Tg6CYVzZfto05QCpWP0BytP5E0TgUCJLF1elIeeZVWEaHhwgind6O9iwG1Y4nZQccrhKiiZqxqMRIkcV8opkZrY6B-s3HRzLSkSkZAJLgPQdKMz7aoLMjKQ5y3F4uiFXFSYtXg78k1RCBFToo_kxp_bTkZLc8RQ-e5FqlDCQdATHci4PB08SX2KfuTfM26OzmnVrg-wAcYTsryvDo3TwrqcO99Fk9ZTNA1ExGL1UylUq0WWYlegr7vA);
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+}
+
+.radiant-border-glow {
+  position: absolute;
+  inset: -4px;
+  background: var(--gold-gradient);
+  filter: blur(15px);
+  opacity: 0.3;
+  z-index: -1;
+  border-radius: 2.2rem;
+}
+
+.metatron-cube {
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+}
+
+.light-leak-follower {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(212, 175, 55, 0.05) 30%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.interactive-bento-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.5s ease;
+}
+
+.interactive-bento-card .card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    rgba(212, 175, 55, 0.15) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.interactive-bento-card:hover .card-glow {
+  opacity: 1;
+}
+
+.interactive-bento-card .border-glow {
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.interactive-bento-card:hover .border-glow {
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    rgba(212, 175, 55, 1) 0%,
+    transparent 40%
+  );
+}

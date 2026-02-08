@@ -7,6 +7,7 @@ import { Ecosystem } from "@/components/sections/Ecosystem";
 import { Reservation } from "@/components/sections/Reservation";
 import { FoundingMember } from "@/components/sections/FoundingMember";
 import { AppDownload } from "@/components/sections/AppDownload";
+import { ChatWidget } from "@/components/features/ChatWidget";
 import { Starfield } from "@/components/background/Starfield";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       <FoundingMember />
       <AppDownload />
       <Footer />
+      <ChatWidget />
     </main>
   );
 }

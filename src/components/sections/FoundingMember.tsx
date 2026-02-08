@@ -8,7 +8,7 @@ export function FoundingMember() {
   return (
     <section ref={sectionRef} className="py-20 relative bg-transparent">
       <div className="container mx-auto px-8 relative z-10">
-        <div className="max-w-8xl mx-auto rounded-[3rem] bg-[#0B1221] border border-white/5 p-12 lg:p-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-24 relative overflow-hidden reveal">
+        <div className="max-w-8xl mx-auto rounded-[3rem] bg-[#0B1221] border border-white/5 p-8 md:p-12 lg:p-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-24 relative overflow-hidden reveal">
           {/* Subtle noise/texture overlay if needed */}
           <div className="absolute inset-0 opacity-20 mix-blend-soft-light pointer-events-none" style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }}></div>
 

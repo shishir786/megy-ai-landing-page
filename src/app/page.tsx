@@ -12,7 +12,7 @@ import { Starfield } from "@/components/background/Starfield";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen">
+    <main className="relative min-h-screen overflow-x-hidden">
       <Starfield />
       <Navbar />
       <Hero />

@@ -8,9 +8,9 @@ export function Reservation() {
   return (
     <section ref={sectionRef} className="py-40 relative overflow-hidden bg-transparent">
       <div className="container mx-auto px-8 max-w-8xl relative z-10">
-        <div className="bg-gradient-to-b from-white/[0.03] to-transparent rounded-[5rem] p-24 border border-white/5 text-center relative overflow-hidden backdrop-blur-sm reveal">
+        <div className="bg-gradient-to-b from-white/[0.03] to-transparent rounded-[5rem] p-8 md:p-12 lg:p-24 border border-white/5 text-center relative overflow-hidden backdrop-blur-sm reveal">
           <div className="absolute -top-32 -left-32 w-80 h-80 bg-primary/10 rounded-full blur-[120px]"></div>
-          <div className="relative z-10 space-y-16">
+          <div className="relative z-10 space-y-8 lg:space-y-16">
             <div className="space-y-6 reveal reveal-delay-200">
               <h2 className="font-display text-7xl text-white italic">
                 Enter the Constellation

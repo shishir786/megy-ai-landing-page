@@ -27,10 +27,10 @@ export function Hero() {
   return (
     <header
       ref={heroRef}
-      className="relative min-h-screen flex items-center pt-24 overflow-hidden"
+      className="relative min-h-screen flex items-center pt-24"
       id="hero-section"
     >
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <div
           ref={glowRef}
           className="light-leak-follower"
@@ -39,7 +39,7 @@ export function Hero() {
         ></div>
       </div>
       <div className="container mx-auto px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
           <div className="lg:w-1/2 text-left">
             <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full ultra-glass mb-10 border-primary/20">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_12px_rgba(212,175,55,1)]"></span>
@@ -47,7 +47,7 @@ export function Hero() {
                 Founding 1,000 Edition
               </span>
             </div>
-            <h1 className="font-display text-7xl md:text-8xl lg:text-[9rem] mb-10 text-white leading-[0.9] font-medium tracking-tighter">
+            <h1 className="font-display text-5xl md:text-7xl lg:text-[9rem] mb-10 text-white leading-[0.9] font-medium tracking-tighter">
               Celestial <br />
               <span className="text-gold-gradient font-black italic">
                 Authority
@@ -72,13 +72,13 @@ export function Hero() {
               </div>
             </div>
           </div>
-          <div className="lg:w-1/2 relative flex justify-center">
-            <div className="absolute w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] -z-10"></div>
+          <div className="w-full lg:w-1/2 relative flex justify-center py-10 lg:py-0">
+            <div className="absolute w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-primary/10 rounded-full blur-[100px] md:blur-[140px] -z-10"></div>
             <div className="card-container-3d">
               <div className="radiant-border-glow"></div>
               <div className="card-inner-3d">
                 {/* FRONT SIDE */}
-                <div className="card-face card-front p-0 relative overflow-hidden bg-gradient-to-br from-[#2a3f5f] via-[#1a2840] to-[#0f1a2e] rounded-[20px]">
+                <div className="card-face card-front p-0 bg-gradient-to-br from-[#2a3f5f] via-[#1a2840] to-[#0f1a2e] rounded-[2rem]">
                   {/* Outer border frame - double line */}
                   <div className="absolute inset-3 rounded-[16px] border-2 border-primary/40"></div>
                   <div className="absolute inset-4 rounded-[14px] border border-primary/25"></div>
@@ -337,7 +337,7 @@ export function Hero() {
                 </div>
 
                 {/* BACK SIDE */}
-                <div className="card-face card-back p-0 relative overflow-hidden bg-gradient-to-br from-[#2a3f5f] via-[#1a2840] to-[#0f1a2e] rounded-[20px]">
+                <div className="card-face card-back p-0 bg-gradient-to-br from-[#2a3f5f] via-[#1a2840] to-[#0f1a2e] rounded-[2rem]">
                   {/* Starfield background */}
                   <div className="absolute inset-0">
                     {[...Array(60)].map((_, i) => (

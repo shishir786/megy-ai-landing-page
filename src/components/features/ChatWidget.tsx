@@ -40,10 +40,10 @@ export function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end gap-4">
+    <div className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 flex flex-col items-end gap-4">
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-[350px] h-[500px] mb-4 ultra-glass rounded-3xl border border-primary/20 flex flex-col overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] animate-chat-open">
+        <div className="w-[90vw] sm:w-[350px] h-[500px] mb-4 ultra-glass rounded-3xl border border-primary/20 flex flex-col overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] animate-chat-open">
           {/* Header */}
           <div className="p-4 border-b border-white/5 bg-white/5 flex justify-between items-center backdrop-blur-md">
             <div className="flex items-center gap-3">

@@ -89,9 +89,17 @@
 
 .card-container-3d {
   perspective: 2000px;
-  width: 380px;
-  height: 580px;
+  width: 100%;
+  max-width: 380px;
+  height: 450px; /* Reduced for better mobile fit */
   position: relative;
+  z-index: 20; /* Ensure on top */
+}
+
+@media (min-width: 768px) {
+  .card-container-3d {
+    height: 580px;
+  }
 }
 
 .card-inner-3d {
@@ -109,6 +117,7 @@
 
 .card-face {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
@@ -295,4 +304,44 @@
 
 .animate-chat-open {
   animation: chatSlideIn 0.3s ease-out forwards;
+}
+
+@keyframes menuSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-slide {
+  animation: menuSlideDown 0.3s ease-out forwards;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+
+  /* Support for all WebKit browsers. */
+  -webkit-font-smoothing: antialiased;
+  /* Support for Safari and Chrome. */
+  text-rendering: optimizeLegibility;
+
+  /* Support for Firefox. */
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Support for IE. */
+  font-feature-settings: 'liga';
 }

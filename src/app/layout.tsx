@@ -13,7 +13,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Founding 1,000 | Astra Gold Card",
+  title: "Megy AI",
   description: "The physical manifestation of the digital cosmos.",
 };
 

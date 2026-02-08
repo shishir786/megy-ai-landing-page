@@ -26,17 +26,39 @@ export function ChatWidget() {
     setInputValue("");
     setIsTyping(true);
 
-    // Mock response logic
-    setTimeout(() => {
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message: userMessage }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to get response");
+      }
+
+      const data = await response.json();
       setMessages((prev) => [
         ...prev,
         {
-          text: "I am currently existing in a demo state. My full neural connection to the Megy AI is pending activation. Soon I will be able to answer your questions about the Megy AI.",
+          text: data.reply || "I apologize, but I couldn't generate a response. Please try again.",
           isBot: true,
         },
       ]);
+    } catch (error) {
+      console.error("Chat error:", error);
+      setMessages((prev) => [
+        ...prev,
+        {
+          text: "I'm sorry, I'm having trouble connecting right now. Please try again later.",
+          isBot: true,
+        },
+      ]);
+    } finally {
       setIsTyping(false);
-    }, 1500);
+    }
   };
 
   return (

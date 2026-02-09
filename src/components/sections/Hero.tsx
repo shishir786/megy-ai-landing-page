@@ -38,7 +38,7 @@ export function Hero() {
           style={{ top: "50%", left: "50%" }}
         ></div>
       </div>
-      <div className="container mx-auto px-8 relative z-10">
+      <div className="container mx-auto px-8 lg:pr-0 max-w-7xl relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
           <div className="lg:w-1/2 text-left">
             <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full ultra-glass mb-10 border-primary/20">
@@ -47,7 +47,7 @@ export function Hero() {
                 Founding 1,000 Edition
               </span>
             </div>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-[9rem] mb-10 text-white leading-[0.9] font-medium tracking-tighter">
+            <h1 className="font-display text-5xl md:text-7xl lg:text-[8rem] mb-10 text-white leading-[0.9] font-medium tracking-tighter">
               Celestial <br />
               <span className="text-gold-gradient font-black italic">
                 Authority
@@ -72,7 +72,7 @@ export function Hero() {
               </div>
             </div>
           </div>
-          <div className="w-full lg:w-1/2 relative flex justify-center py-10 lg:py-0">
+          <div className="w-full lg:w-1/2 relative flex justify-center py-10 lg:py-0 lg:-mr-8">
             <div className="absolute w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-primary/10 rounded-full blur-[100px] md:blur-[140px] -z-10"></div>
             <div className="card-container-3d">
               <div className="radiant-border-glow"></div>

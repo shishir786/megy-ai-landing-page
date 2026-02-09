@@ -7,11 +7,11 @@ export function Ecosystem() {
 
   return (
     <section ref={sectionRef} className="py-40 bg-transparent" id="ecosystem">
-      <div className="container mx-auto px-8 relative z-10">
+      <div className="mx-auto px-8 max-w-7xl relative z-10">
         <div className="flex flex-col lg:flex-row gap-24 items-center">
           <div className="lg:w-1/2 space-y-16">
             <div className="space-y-8 reveal">
-              <h2 className="font-display text-7xl text-white leading-[1.1]">
+              <h2 className="font-display text-5xl md:text-6xl lg:text-7xl text-white leading-[1.1]">
                 Cosmic <br />
                 <span className="italic font-normal text-gold-gradient">
                   Ecosystem

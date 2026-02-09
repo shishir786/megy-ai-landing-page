@@ -9,7 +9,7 @@ export function AppDownload() {
 
   return (
     <section ref={sectionRef} className="py-20 relative bg-transparent">
-      <div className="container mx-auto px-8 relative z-10">
+      <div className="container mx-auto px-8 max-w-7xl relative z-10">
         <div className="max-w-8xl mx-auto rounded-[3rem] ultra-glass border border-white/5 p-8 lg:p-12 text-center relative overflow-hidden reveal">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-50"></div>
 

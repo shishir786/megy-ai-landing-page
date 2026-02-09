@@ -7,7 +7,7 @@ export function Footer() {
 
   return (
     <footer ref={sectionRef} className="py-24 border-t border-white/[0.05] relative overflow-hidden bg-transparent">
-      <div className="container mx-auto px-8 relative z-10">
+      <div className="container mx-auto px-8 max-w-7xl relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 reveal">
 
           {/* Logo Section */}

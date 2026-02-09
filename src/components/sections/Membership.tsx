@@ -31,7 +31,7 @@ export function Membership() {
       className="py-40 relative bg-transparent overflow-hidden"
       id="membership"
     >
-      <div className="container mx-auto px-8 relative z-10">
+      <div className="container mx-auto px-8 max-w-7xl relative z-10">
         <div className="mb-24 max-w-2xl reveal">
           <h2 className="font-display text-6xl md:text-7xl text-white font-light mb-8">
             Architects of the <br />

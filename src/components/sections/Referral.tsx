@@ -11,7 +11,7 @@ export function Referral() {
       className="py-40 relative bg-transparent border-y border-white/[0.03]"
       id="referral"
     >
-      <div className="container mx-auto px-8 relative z-10">
+      <div className="container mx-auto px-8 max-w-7xl relative z-10">
         <div className="text-center mb-24 reveal">
           <h2 className="font-display text-6xl text-white mb-6 italic">
             The Path of Abundance

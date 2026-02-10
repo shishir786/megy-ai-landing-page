@@ -60,14 +60,14 @@ export function Ecosystem() {
                 <img
                   alt="Ethereal Tarot"
                   className="w-full grayscale hover:grayscale-0 transition-all duration-1000 scale-105"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKTqDi7BKcmjFzWhzxttcxLwGXV1Jj6Ki-XXOLGYi4UqFuS42CtyoOgHD_19eCjaGpwg-VZkjXl1tkqLOfjbay5lgcuYqS7WN6q3bJLHajTb7wAaxJNGOSIvmcCALxmd9RK-pF8eEnLxOTdaMEJaGZVHNZ4Xbip6pYci8pbpoukRlYSjHLWIKmlF_aRnSIYKuVQT_tw41YH-mnDIvp1gRuq2AiMol8QHDwJOZkfjpp01h_-nv4N6eTnHYWY6vIurwZxgjYbU6XqRg"
+                  src="mockup1.png"
                 />
               </div>
               <div className="rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] mt-24 transform hover:-translate-y-6 transition-all duration-1000 reveal reveal-delay-400">
                 <img
                   alt="App Interface"
                   className="w-full grayscale hover:grayscale-0 transition-all duration-1000 scale-105"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD75Se6elljewJ8FltaPvPytVXXNQjfgAcekcS4Gdjwcw1fiaYHYPDf9SBxsQXh5m43uq0QVt9X7xQnLUbs_hRc-hKs6krhrtNlOY55jwfNXSOXnkYMYQDu2AxFd-uRqGUM_Y76kDjmnzxnJzurf8qElpfI7ShI4rldr0cCTzAoQMxCXhvvNcq_OGUVToLDaO06AG0M_bWs4Gt0GQGgooVt2GajBU17YSkclwSKT_--_gx2yoYxtov_5tH-JIQKak1PVeexVDMH9hk"
+                  src="mockup2.png"
                 />
               </div>
             </div>

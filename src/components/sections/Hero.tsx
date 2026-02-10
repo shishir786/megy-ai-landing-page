@@ -60,7 +60,7 @@ export function Hero() {
             </p>
             <div className="flex flex-col sm:flex-row gap-8 items-center">
               <button className="bg-gold-gradient text-black px-14 py-6 rounded-full font-extrabold text-sm hover:shadow-[0_0_80px_rgba(212,175,55,0.5)] transition-all transform hover:-translate-y-1 uppercase tracking-[0.25em] cursor-pointer">
-                Claim Your Rank — €400
+                Claim Your Artifact — €400
               </button>
               <div className="flex flex-col">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-slate-500 font-bold mb-1">

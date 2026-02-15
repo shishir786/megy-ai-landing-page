@@ -40,6 +40,12 @@ export function Navbar() {
           >
             Referral
           </Link>
+          <Link
+            className="hover:text-primary transition-colors"
+            href="/login"
+          >
+            Login
+          </Link>
           <button className="bg-white/5 border border-primary/30 px-8 py-2.5 rounded-full hover:bg-primary hover:text-black transition-all duration-500 uppercase cursor-pointer">
             Pre-Order
           </button>

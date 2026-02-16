@@ -1,9 +1,11 @@
 "use client";
 
 import { AuthLayout } from "@/components/auth/AuthLayout";
+import { Modal } from "@/components/Modal";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { authService } from "@/services/authService";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -13,20 +15,44 @@ export default function SignupPage() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [modalMessage, setModalMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
 
     if (!acceptTerms) {
-      alert("Please accept the terms and conditions");
+      setModalMessage("Please accept the terms and conditions");
+      setShowModal(true);
       return;
     }
 
-    // TODO: Implement signup logic
-    console.log("Signup:", { firstName, lastName, email, phone, password });
+    setIsLoading(true);
 
-    // Redirect to OTP verification after signup
-    router.push("/verify-otp");
+    try {
+      // Call signup API
+      const response = await authService.signup({
+        firstName,
+        lastName,
+        email,
+        mobile: phone,
+        password,
+      });
+
+      console.log("Signup successful:", response);
+
+      // Redirect to OTP verification with email as query parameter
+      router.push(`/signup/verify-otp?email=${encodeURIComponent(email)}`);
+    } catch (err: any) {
+      const errorMessage = err.response?.data?.message || err.message || "Signup failed. Please try again.";
+      setError(errorMessage);
+      console.error("Signup error:", err);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -49,6 +75,12 @@ export default function SignupPage() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Error Message */}
+            {error && (
+              <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+                {error}
+              </div>
+            )}
             {/* First Name Input */}
             <div className="space-y-2">
               <label htmlFor="firstName" className="block text-slate-300 text-sm font-medium">
@@ -155,9 +187,10 @@ export default function SignupPage() {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-gold-gradient text-black px-8 py-4 rounded-full font-bold text-sm hover:shadow-[0_0_60px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 uppercase tracking-wider mt-6"
+              disabled={isLoading}
+              className="w-full bg-gold-gradient text-black px-8 py-4 rounded-full font-bold text-sm hover:shadow-[0_0_60px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 uppercase tracking-wider mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Create Account
+              {isLoading ? "Creating Account..." : "Create Account"}
             </button>
           </form>
 
@@ -173,6 +206,15 @@ export default function SignupPage() {
           </div>
         </div>
       </div>
+
+      {/* Modal */}
+      <Modal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        title="Notice"
+        message={modalMessage}
+        type="warning"
+      />
     </AuthLayout>
   );
 }

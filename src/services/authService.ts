@@ -1,0 +1,74 @@
+import apiClient from './api';
+
+// Types for auth requests and responses
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface SignupRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobile: string;
+  password: string;
+}
+
+export interface VerifyOTPRequest {
+  email: string;
+  otp: string;
+}
+
+export interface AuthResponse {
+  user?: {
+    id: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+  };
+  message?: string;
+}
+
+// Auth service methods
+export const authService = {
+  /**
+   * Login user with email and password
+   * Endpoint: POST /auth/login
+   * Cookies are automatically handled by the browser
+   */
+  login: async (data: LoginRequest): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/login', data);
+    return response.data;
+  },
+
+  /**
+   * Register new user
+   * Endpoint: POST /auth/signup
+   * Cookies are automatically handled by the browser
+   */
+  signup: async (data: SignupRequest): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/signup', data);
+    return response.data;
+  },
+
+  /**
+   * Verify OTP for signup
+   * Endpoint: POST /auth/verify-signup-otp
+   * Cookies are automatically handled by the browser
+   */
+  verifySignupOTP: async (data: VerifyOTPRequest): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/verify-signup-otp', data);
+    return response.data;
+  },
+
+  /**
+   * Resend OTP for signup
+   * Endpoint: POST /auth/resend-signup-otp
+   * Cookies are automatically handled by the browser
+   */
+  resendSignupOTP: async (email: string): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/resend-signup-otp', { email });
+    return response.data;
+  },
+};

@@ -1,13 +1,29 @@
 "use client";
 
 import { AuthLayout } from "@/components/auth/AuthLayout";
+import { Modal } from "@/components/Modal";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { authService } from "@/services/authService";
 
-export default function VerifyOtpPage() {
+import { Suspense } from "react";
+
+function VerifyOtpContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const emailFromUrl = searchParams.get("email") || "";
+
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [email, setEmail] = useState(emailFromUrl);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [showModal, setShowModal] = useState(false);
+  const [modalConfig, setModalConfig] = useState({
+    title: "",
+    message: "",
+    type: "info" as "success" | "error" | "info" | "warning",
+  });
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
@@ -53,26 +69,67 @@ export default function VerifyOtpPage() {
     inputRefs.current[lastIndex]?.focus();
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
     const otpCode = otp.join("");
 
     if (otpCode.length !== 6) {
-      alert("Please enter the complete 6-digit code");
+      setModalConfig({
+        title: "Incomplete Code",
+        message: "Please enter the complete 6-digit code",
+        type: "warning",
+      });
+      setShowModal(true);
       return;
     }
 
-    // TODO: Implement OTP verification logic
-    console.log("Verifying OTP:", otpCode);
+    if (!email.trim()) {
+      setError("Please enter your email address");
+      return;
+    }
 
-    // On success, redirect to dashboard or login
-    // router.push("/dashboard");
+    setIsLoading(true);
+
+    try {
+      // Call verify OTP API
+      const response = await authService.verifySignupOTP({ email, otp: otpCode });
+
+      console.log("OTP verification successful:", response);
+
+      // Redirect to home page on success
+      router.push("/");
+    } catch (err: any) {
+      const errorMessage = err.response?.data?.message || err.message || "OTP verification failed. Please try again.";
+      setError(errorMessage);
+      console.error("OTP verification error:", err);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handleResend = () => {
-    // TODO: Implement resend OTP logic
-    console.log("Resending OTP...");
-    alert("OTP resent successfully!");
+  const handleResend = async () => {
+    if (!email.trim()) {
+      setError("Please enter your email address to resend OTP");
+      return;
+    }
+
+    try {
+      // Call resend OTP API
+      await authService.resendSignupOTP(email);
+
+      console.log("OTP resent to:", email);
+      setModalConfig({
+        title: "Success",
+        message: "OTP resent successfully! Please check your email.",
+        type: "success",
+      });
+      setShowModal(true);
+    } catch (err: any) {
+      const errorMessage = err.response?.data?.message || err.message || "Failed to resend OTP. Please try again.";
+      setError(errorMessage);
+      console.error("Resend OTP error:", err);
+    }
   };
 
   return (
@@ -95,6 +152,31 @@ export default function VerifyOtpPage() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-8">
+            {/* Error Message */}
+            {error && (
+              <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+                {error}
+              </div>
+            )}
+
+            {/* Email Input - Read Only */}
+            <div className="space-y-2">
+              <label htmlFor="email" className="block text-slate-300 text-sm font-medium">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                readOnly
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-slate-400 cursor-not-allowed"
+                placeholder="your@email.com"
+              />
+              <p className="text-xs text-slate-500">
+                OTP code has been sent to this email address
+              </p>
+            </div>
+
             {/* OTP Input */}
             <div className="flex gap-3 justify-center">
               {otp.map((digit, index) => (
@@ -128,9 +210,10 @@ export default function VerifyOtpPage() {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-gold-gradient text-black px-8 py-4 rounded-full font-bold text-sm hover:shadow-[0_0_60px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 uppercase tracking-wider"
+              disabled={isLoading}
+              className="w-full bg-gold-gradient text-black px-8 py-4 rounded-full font-bold text-sm hover:shadow-[0_0_60px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Verify Code
+              {isLoading ? "Verifying..." : "Verify Code"}
             </button>
           </form>
 
@@ -145,6 +228,23 @@ export default function VerifyOtpPage() {
           </div>
         </div>
       </div>
+
+      {/* Modal */}
+      <Modal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        title={modalConfig.title}
+        message={modalConfig.message}
+        type={modalConfig.type}
+      />
     </AuthLayout>
+  );
+}
+
+export default function VerifyOtpPage() {
+  return (
+    <Suspense fallback={<div className="flex justify-center items-center min-h-screen text-white">Loading...</div>}>
+      <VerifyOtpContent />
+    </Suspense>
   );
 }

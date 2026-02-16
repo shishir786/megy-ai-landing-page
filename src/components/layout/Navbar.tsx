@@ -46,6 +46,12 @@ export function Navbar() {
           >
             Login
           </Link>
+          <Link
+            className="hover:text-primary transition-colors"
+            href="/contact"
+          >
+            Contact
+          </Link>
           <button className="bg-white/5 border border-primary/30 px-8 py-2.5 rounded-full hover:bg-primary hover:text-black transition-all duration-500 uppercase cursor-pointer">
             Pre-Order
           </button>
@@ -85,6 +91,20 @@ export function Navbar() {
             onClick={toggleMenu}
           >
             Referral
+          </Link>
+          <Link
+            className="text-xl uppercase tracking-[0.2em] font-bold text-slate-300 hover:text-primary transition-colors"
+            href="/login"
+            onClick={toggleMenu}
+          >
+            Login
+          </Link>
+          <Link
+            className="text-xl uppercase tracking-[0.2em] font-bold text-slate-300 hover:text-primary transition-colors"
+            href="/contact"
+            onClick={toggleMenu}
+          >
+            Contact
           </Link>
           <button className="bg-primary text-black px-10 py-3 rounded-full font-bold uppercase tracking-[0.2em] mt-4">
             Pre-Order

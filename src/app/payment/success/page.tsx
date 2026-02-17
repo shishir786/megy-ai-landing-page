@@ -5,7 +5,9 @@ import { Starfield } from "@/components/background/Starfield";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function PaymentSuccessPage() {
+import { Suspense } from "react";
+
+function PaymentSuccessContent() {
   const searchParams = useSearchParams();
   const [sessionId, setSessionId] = useState<string | null>(null);
 
@@ -67,5 +69,13 @@ export default function PaymentSuccessPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function PaymentSuccessPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-zinc-950"></div>}>
+      <PaymentSuccessContent />
+    </Suspense>
   );
 }

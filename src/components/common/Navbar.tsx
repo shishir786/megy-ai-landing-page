@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { useClaim } from "@/contexts/ClaimContext";
+
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { openClaimModal } = useClaim();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -52,7 +55,10 @@ export function Navbar() {
           >
             Contact
           </Link>
-          <button className="bg-white/5 border border-primary/30 px-8 py-2.5 rounded-full hover:bg-primary hover:text-black transition-all duration-500 uppercase cursor-pointer">
+          <button
+            onClick={openClaimModal}
+            className="bg-white/5 border border-primary/30 px-8 py-2.5 rounded-full hover:bg-primary hover:text-black transition-all duration-500 uppercase cursor-pointer"
+          >
             Pre-Order
           </button>
         </div>
@@ -106,7 +112,10 @@ export function Navbar() {
           >
             Contact
           </Link>
-          <button className="bg-primary text-black px-10 py-3 rounded-full font-bold uppercase tracking-[0.2em] mt-4">
+          <button
+            onClick={openClaimModal}
+            className="bg-primary text-black px-10 py-3 rounded-full font-bold uppercase tracking-[0.2em] mt-4"
+          >
             Pre-Order
           </button>
         </div>

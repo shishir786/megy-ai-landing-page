@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   description: "The physical manifestation of the digital cosmos.",
 };
 
+import { ClaimProvider } from "@/contexts/ClaimContext";
+import { ClaimModal } from "@/components/modals/ClaimModal";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -33,7 +36,10 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${jakarta.variable} celestial-bg text-slate-300 font-sans selection:bg-primary/30 tracking-tight leading-relaxed overflow-x-hidden`}
       >
-        {children}
+        <ClaimProvider>
+          {children}
+          <ClaimModal />
+        </ClaimProvider>
       </body>
     </html>
   );

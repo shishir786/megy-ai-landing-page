@@ -1,9 +1,11 @@
 "use client";
 
 import { Starfield } from "@/components/background/Starfield";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/common/Navbar";
+import { Footer } from "@/components/common/Footer";
 import { useState } from "react";
+import { contactService } from "@/services/contactService";
+import { Modal } from "@/components/Modal";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -15,6 +17,7 @@ export default function ContactPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -25,32 +28,39 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
     setError("");
     setSuccess(false);
-    setIsLoading(true);
 
     try {
-      // TODO: Integrate with your contact API endpoint
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      console.log("Contact form data:", formData);
-
+      await contactService.sendMessage(formData);
       setSuccess(true);
+      setIsModalOpen(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (err: any) {
-      setError(err.message || "Failed to send message. Please try again.");
+      console.error("Contact form error:", err);
+      setError(err.response?.data?.message || "Failed to send message. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-background-dark relative overflow-hidden">
+    <div className="min-h-screen bg-zinc-950 relative overflow-hidden">
       {/* Background */}
       <Starfield />
 
       {/* Navbar */}
       <Navbar />
+
+      {/* Success Modal */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Message Sent"
+        message="Thank you for reaching out. We have received your message and will get back to you shortly."
+        type="success"
+      />
 
       {/* Main Content */}
       <main className="relative z-10 pt-32 pb-20 px-4">
@@ -61,7 +71,7 @@ export default function ContactPage() {
               Get in <span className="text-gold-gradient">Touch</span>
             </h1>
             <p className="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto">
-              Have questions about Megy AI? We're here to help you navigate the cosmos.
+              Have questions about the Energy Card or the Astra ecosystem? We're here to help.
             </p>
           </div>
 
@@ -77,16 +87,9 @@ export default function ContactPage() {
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Success Message */}
-                  {success && (
-                    <div className="px-4 py-3 bg-green-500/10 border border-green-500/20 rounded-xl text-green-400 text-sm">
-                      Message sent successfully! We'll get back to you soon.
-                    </div>
-                  )}
-
-                  {/* Error Message */}
+                  {/* Error Message - Success handled by Modal now */}
                   {error && (
-                    <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+                    <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm animate-in fade-in slide-in-from-top-2">
                       {error}
                     </div>
                   )}

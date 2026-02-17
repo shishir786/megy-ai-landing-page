@@ -24,19 +24,19 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-12 text-[11px] uppercase tracking-[0.4em] font-bold text-slate-400">
           <Link
             className="hover:text-primary transition-colors"
-            href="#membership"
+            href="/#membership"
           >
             Membership
           </Link>
           <Link
             className="hover:text-primary transition-colors"
-            href="#ecosystem"
+            href="/#ecosystem"
           >
             Ecosystem
           </Link>
           <Link
             className="hover:text-primary transition-colors"
-            href="#referral"
+            href="/#referral"
           >
             Referral
           </Link>
@@ -73,21 +73,21 @@ export function Navbar() {
         <div className="lg:hidden absolute top-full left-0 w-full h-[calc(100vh-80px)] bg-black/95 backdrop-blur-xl border-t border-white/10 flex flex-col items-center pt-10 gap-8 animate-menu-slide scrollbar-none overflow-y-auto pb-10">
           <Link
             className="text-xl uppercase tracking-[0.2em] font-bold text-slate-300 hover:text-primary transition-colors"
-            href="#membership"
+            href="/#membership"
             onClick={toggleMenu}
           >
             Membership
           </Link>
           <Link
             className="text-xl uppercase tracking-[0.2em] font-bold text-slate-300 hover:text-primary transition-colors"
-            href="#ecosystem"
+            href="/#ecosystem"
             onClick={toggleMenu}
           >
             Ecosystem
           </Link>
           <Link
             className="text-xl uppercase tracking-[0.2em] font-bold text-slate-300 hover:text-primary transition-colors"
-            href="#referral"
+            href="/#referral"
             onClick={toggleMenu}
           >
             Referral

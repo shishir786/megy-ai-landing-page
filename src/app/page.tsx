@@ -1,5 +1,5 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/common/Navbar";
+import { Footer } from "@/components/common/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Membership } from "@/components/sections/Membership";
 import { Referral } from "@/components/sections/Referral";

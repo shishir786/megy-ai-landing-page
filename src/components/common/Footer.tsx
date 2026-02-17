@@ -27,13 +27,16 @@ export function Footer() {
 
           {/* Links */}
           <div className="flex gap-12 text-[10px] uppercase tracking-[0.25em] text-slate-500 font-bold font-mono">
-            <a href="#" className="hover:text-primary transition-colors">
-              Manifesto
+            <a href="/about-us" className="hover:text-primary transition-colors">
+              About Megy AI
             </a>
-            <a href="#" className="hover:text-primary transition-colors">
+            <a href="/privacy-policy" className="hover:text-primary transition-colors">
+              Privacy Policy
+            </a>
+            <a href="/terms-conditions" className="hover:text-primary transition-colors">
               Terms of Eternity
             </a>
-            <a href="#" className="hover:text-primary transition-colors">
+            <a href="/contact" className="hover:text-primary transition-colors">
               Megy AI Contact
             </a>
           </div>

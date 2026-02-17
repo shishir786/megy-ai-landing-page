@@ -16,7 +16,7 @@ export function Reservation() {
                 Enter the Constellation
               </h2>
               <p className="text-slate-400 max-w-2xl mx-auto font-light leading-relaxed text-xl">
-                The physical Gold Card represents a finite gate. Secure your
+                The physical Energy Card represents a finite gate. Secure your
                 place in the Founding 1,000 before the window closes forever.
               </p>
             </div>

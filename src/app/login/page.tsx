@@ -132,7 +132,7 @@ export default function LoginPage() {
               href="/signup"
               className="text-primary hover:text-gold-light transition-colors font-medium"
             >
-              Sign up
+              Log in
             </Link>
           </div>
         </div>

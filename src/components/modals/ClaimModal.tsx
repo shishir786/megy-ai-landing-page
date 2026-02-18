@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useClaim } from "@/contexts/ClaimContext";
 
 export function ClaimModal() {
@@ -28,10 +29,23 @@ export function ClaimModal() {
         <h3 className="text-2xl font-display italic text-white mb-2">Claim Your Artifact</h3>
         <p className="text-slate-400 text-sm mb-6">Enter a referral code if you have one, or proceed directly to checkout.</p>
 
-        {/* Error Message */}
+      {/* Error Message */}
         {error && (
           <div className="mb-4 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-            {error}
+            {error === "UNAUTHORIZED_ACCESS" ? (
+              <div className="flex flex-col gap-2">
+                <span>You must be logged in to purchase the Energy Card.</span>
+                <Link
+                  href="/login"
+                  className="mt-1 w-full bg-red-500/20 hover:bg-red-500/30 text-red-200 text-center py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors"
+                  onClick={closeClaimModal}
+                >
+                  Log In to Continue
+                </Link>
+              </div>
+            ) : (
+              error
+            )}
           </div>
         )}
 

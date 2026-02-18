@@ -19,6 +19,12 @@ export interface VerifyOTPRequest {
   otp: string;
 }
 
+export interface ResetPasswordRequest {
+  email: string;
+  otp: string;
+  password: string;
+}
+
 export interface AuthResponse {
   user?: {
     id: string;
@@ -69,6 +75,33 @@ export const authService = {
    */
   resendSignupOTP: async (email: string): Promise<AuthResponse> => {
     const response = await apiClient.post<AuthResponse>('/auth/resend-signup-otp', { email });
+    return response.data;
+  },
+
+  /**
+   * Request password reset OTP
+   * Endpoint: POST /auth/forgot-password
+   */
+  forgotPassword: async (email: string): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/forgot-password', { email });
+    return response.data;
+  },
+
+  /**
+   * Verify OTP for password reset
+   * Endpoint: POST /auth/verify-forgot-password-otp
+   */
+  verifyResetOTP: async (data: VerifyOTPRequest): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/verify-forgot-password-otp', data);
+    return response.data;
+  },
+
+  /**
+   * Reset password with OTP
+   * Endpoint: POST /auth/reset-password
+   */
+  resetPassword: async (data: ResetPasswordRequest): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/reset-password', data);
     return response.data;
   },
 };

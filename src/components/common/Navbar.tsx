@@ -45,15 +45,15 @@ export function Navbar() {
           </Link>
           <Link
             className="hover:text-primary transition-colors"
-            href="/login"
-          >
-            Login
-          </Link>
-          <Link
-            className="hover:text-primary transition-colors"
             href="/contact"
           >
             Contact
+          </Link>
+          <Link
+            className="hover:text-primary transition-colors"
+            href="/login"
+          >
+            Login
           </Link>
           <button
             onClick={openClaimModal}

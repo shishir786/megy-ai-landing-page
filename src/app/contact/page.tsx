@@ -186,7 +186,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">Email Us</h3>
-                    <p className="text-slate-400 text-sm">support@megy.ai</p>
+                    <p className="text-slate-400 text-sm">meggycard@gmail.com</p>
                   </div>
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">Location</h3>
-                    <p className="text-slate-400 text-sm">European Union</p>
+                    <p className="text-slate-400 text-sm">Puhova ulica 3, 1000 Ljubljana, Slovenia</p>
                   </div>
                 </div>
               </div>

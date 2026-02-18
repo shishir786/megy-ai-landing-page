@@ -41,7 +41,11 @@ export function ClaimProvider({ children }: { children: ReactNode }) {
       }
     } catch (err: any) {
       console.error("Payment error:", err);
-      setError(err.response?.data?.message || err.message || "Something went wrong.");
+      if (err.response?.status === 401) {
+        setError("UNAUTHORIZED_ACCESS");
+      } else {
+        setError(err.response?.data?.message || err.message || "Something went wrong.");
+      }
     } finally {
       setIsLoading(false); // Note: If redirecting, this might not matter, but good for cleanup if redirect fails
     }

@@ -36,7 +36,10 @@ function ResetPasswordContent() {
     setIsLoading(true);
 
     try {
-      await authService.resetPassword({ email, otp, password });
+      await authService.resetPassword({
+        newPassword: password,
+        confirmPassword: confirmPassword
+      }, email, otp);
       setShowModal(true);
     } catch (err: any) {
       const errorMessage = err.response?.data?.message || err.message || "Failed to reset password.";

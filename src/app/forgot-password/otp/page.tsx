@@ -85,7 +85,7 @@ function ForgotPasswordOtpContent() {
 
     try {
       await authService.verifyResetOTP({ email, otp: otpCode });
-      router.push(`/forgot-password/reset-password?email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otpCode)}`);
+      router.push(`/forgot-password/otp/reset-password?email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otpCode)}`);
     } catch (err: any) {
       const errorMessage = err.response?.data?.message || err.message || "Verification failed. Please try again.";
       setError(errorMessage);
@@ -101,7 +101,7 @@ function ForgotPasswordOtpContent() {
     }
 
     try {
-      await authService.forgotPassword(email);
+      await authService.resendResetOTP(email);
       setModalConfig({
         title: "Success",
         message: "OTP resent successfully! Please check your email.",

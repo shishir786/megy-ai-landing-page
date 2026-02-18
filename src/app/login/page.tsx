@@ -121,7 +121,7 @@ export default function LoginPage() {
               disabled={isLoading}
               className="w-full bg-gold-gradient text-black px-8 py-4 rounded-full font-bold text-sm hover:shadow-[0_0_60px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? "Signing In..." : "Sign In"}
+              {isLoading ? "Loggin In..." : "Log In"}
             </button>
           </form>
 
@@ -132,7 +132,7 @@ export default function LoginPage() {
               href="/signup"
               className="text-primary hover:text-gold-light transition-colors font-medium"
             >
-              Log in
+              Sign up
             </Link>
           </div>
         </div>

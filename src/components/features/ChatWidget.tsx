@@ -18,19 +18,19 @@ const LANGUAGES: Language[] = [
     code: "English",
     label: "English",
     flag: "🇬🇧",
-    greeting: "Greetings. I am Megi — a voice between the stars and your soul. What do you seek?",
+    greeting: "Greetings. I am Megy — a voice between the stars and your soul. What do you seek?",
   },
   {
     code: "Slovenian",
     label: "Slovenščina",
     flag: "🇸🇮",
-    greeting: "Pozdravljen. Sem Megi — glas med zvezdami in tvojo dušo. Kaj iščeš?",
+    greeting: "Pozdravljen. Sem Megy — glas med zvezdami in tvojo dušo. Kaj iščeš?",
   },
   {
     code: "German",
     label: "Deutsch",
     flag: "🇩🇪",
-    greeting: "Sei gegrüßt. Ich bin Megi — eine Stimme zwischen den Sternen und deiner Seele. Was suchst du?",
+    greeting: "Sei gegrüßt. Ich bin Megy — eine Stimme zwischen den Sternen und deiner Seele. Was suchst du?",
   },
 ];
 
@@ -130,7 +130,7 @@ export function ChatWidget() {
               </div>
               <div>
                 <h3 className="text-white font-display text-sm tracking-widest font-bold uppercase">
-                  Megi AI
+                  Megy AI
                 </h3>
                 <span className="flex items-center gap-1 text-[10px] text-green-400 font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
@@ -243,7 +243,7 @@ export function ChatWidget() {
                     type="text"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="Ask the Megi AI..."
+                    placeholder="Ask the Megy AI..."
                     className="w-full bg-black/40 border border-white/10 rounded-full pl-5 pr-12 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
                   />
                   <button

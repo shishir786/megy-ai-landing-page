@@ -1,12 +1,63 @@
 "use client";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useState } from "react";
+import { wishlistService } from "@/services/wishlistService";
+import { Modal } from "@/components/Modal";
 
 export function Reservation() {
   const sectionRef = useScrollReveal() as React.RefObject<HTMLDivElement>;
+  const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalConfig, setModalConfig] = useState<{
+    title: string;
+    message: string;
+    type: "success" | "error" | "info" | "warning";
+  }>({
+    title: "",
+    message: "",
+    type: "success",
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setIsLoading(true);
+    try {
+      await wishlistService.join(email);
+      setModalConfig({
+        title: "Success",
+        message: "You have successfully joined the waitlist. We'll keep you updated on our progress.",
+        type: "success",
+      });
+      setIsModalOpen(true);
+      setEmail("");
+    } catch (err: any) {
+      console.error("Wishlist error:", err);
+      setModalConfig({
+        title: "Error",
+        message: err.response?.data?.message || "Failed to join waitlist. Please try again.",
+        type: "error",
+      });
+      setIsModalOpen(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <section ref={sectionRef} className="py-40 relative overflow-hidden bg-transparent">
+      {/* Modal Feedback */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title={modalConfig.title}
+        message={modalConfig.message}
+        type={modalConfig.type}
+      />
+
       <div className="container mx-auto px-8 max-w-7xl relative z-10">
         <div className="bg-gradient-to-b from-white/[0.03] to-transparent rounded-[5rem] p-8 md:p-12 lg:p-24 border border-white/5 text-center relative overflow-hidden backdrop-blur-sm reveal">
           <div className="absolute -top-32 -left-32 w-80 h-80 bg-primary/10 rounded-full blur-[120px]"></div>
@@ -20,18 +71,25 @@ export function Reservation() {
                 place in the Founding 1,000 before the window closes forever.
               </p>
             </div>
-            <form className="flex flex-col md:flex-row gap-6 max-w-2xl mx-auto p-2 rounded-[4rem] ultra-glass border border-white/10 reveal reveal-delay-300">
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col md:flex-row gap-6 max-w-2xl mx-auto p-2 rounded-[4rem] ultra-glass border border-white/10 reveal reveal-delay-300"
+            >
               <input
                 className="flex-grow bg-transparent border-none rounded-full px-10 py-5 text-white placeholder:text-slate-600 focus:ring-0 text-sm tracking-widest font-bold outline-none"
                 placeholder="RESERVE WITH EMAIL"
                 required
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
               />
               <button
-                className="bg-gold-gradient text-black px-12 py-5 rounded-full font-black text-[11px] uppercase tracking-[0.3em] hover:scale-105 transition-all shadow-[0_0_40px_rgba(212,175,55,0.3)] cursor-pointer"
+                className="bg-gold-gradient text-black px-12 py-5 rounded-full font-black text-[11px] uppercase tracking-[0.3em] hover:scale-105 transition-all shadow-[0_0_40px_rgba(212,175,55,0.3)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 type="submit"
+                disabled={isLoading}
               >
-                Secure Access
+                {isLoading ? "Processing..." : "Join Waitlist"}
               </button>
             </form>
             <div className="flex flex-col items-center gap-4 reveal reveal-delay-400">

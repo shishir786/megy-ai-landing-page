@@ -41,12 +41,24 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const toggleChat = () => setIsOpen((prev) => !prev);
 
+  // ── Auto-scroll to bottom ───────────────────────────────────────────────────
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (!isOpen || !scrollAreaRef.current) return;
+
+    const scrollContainer = scrollAreaRef.current;
+    const isAtBottom =
+      scrollContainer.scrollHeight - scrollContainer.scrollTop <= scrollContainer.clientHeight + 100;
+
+    if (isAtBottom) {
+      scrollContainer.scrollTo({
+        top: scrollContainer.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   }, [messages, isOpen]);
 
   // ── Language selection ────────────────────────────────────────────────────────
@@ -192,7 +204,11 @@ export function ChatWidget() {
           ) : (
             <>
               {/* ── Messages ── */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent">
+              <div
+                ref={scrollAreaRef}
+                data-lenis-prevent
+                className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent scroll-smooth"
+              >
                 {messages.map((msg, idx) =>
                   msg.text.length > 0 || !msg.isBot ? (
                     <div
@@ -230,7 +246,6 @@ export function ChatWidget() {
                   </div>
                 )}
 
-                <div ref={messagesEndRef} />
               </div>
 
               {/* ── Input ── */}

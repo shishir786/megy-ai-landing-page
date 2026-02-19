@@ -20,13 +20,15 @@ export const metadata: Metadata = {
 import { ClaimProvider } from "@/contexts/ClaimContext";
 import { ClaimModal } from "@/components/modals/ClaimModal";
 
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
@@ -36,10 +38,12 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${jakarta.variable} celestial-bg text-slate-300 font-sans selection:bg-primary/30 tracking-tight leading-relaxed overflow-x-hidden`}
       >
-        <ClaimProvider>
-          {children}
-          <ClaimModal />
-        </ClaimProvider>
+        <SmoothScroll>
+          <ClaimProvider>
+            {children}
+            <ClaimModal />
+          </ClaimProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

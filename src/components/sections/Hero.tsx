@@ -1,12 +1,58 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useClaim } from "@/contexts/ClaimContext";
+
+interface StarData {
+  width: string;
+  height: string;
+  left: string;
+  top: string;
+  opacity: number;
+}
+
+interface BigStarData {
+  left: string;
+  top: string;
+}
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const { openClaimModal } = useClaim();
+
+  const [frontStars, setFrontStars] = useState<StarData[]>([]);
+  const [frontBigStars, setFrontBigStars] = useState<BigStarData[]>([]);
+  const [backStars, setBackStars] = useState<StarData[]>([]);
+  const [backBigStars, setBackBigStars] = useState<BigStarData[]>([]);
+
+  useEffect(() => {
+    // Front stars
+    setFrontStars([...Array(80)].map(() => ({
+      width: Math.random() > 0.8 ? '2px' : '1px',
+      height: Math.random() > 0.8 ? '2px' : '1px',
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      opacity: Math.random() * 0.6 + 0.2,
+    })));
+    setFrontBigStars([...Array(8)].map(() => ({
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+    })));
+
+    // Back stars
+    setBackStars([...Array(60)].map(() => ({
+      width: Math.random() > 0.8 ? '2px' : '1px',
+      height: Math.random() > 0.8 ? '2px' : '1px',
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      opacity: Math.random() * 0.6 + 0.2,
+    })));
+    setBackBigStars([...Array(6)].map(() => ({
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+    })));
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -91,27 +137,27 @@ export function Hero() {
 
                   {/* Starfield background */}
                   <div className="absolute inset-0">
-                    {[...Array(80)].map((_, i) => (
+                    {frontStars.map((star, i) => (
                       <div
                         key={i}
                         className="absolute rounded-full bg-primary"
                         style={{
-                          width: Math.random() > 0.8 ? '2px' : '1px',
-                          height: Math.random() > 0.8 ? '2px' : '1px',
-                          left: `${Math.random() * 100}%`,
-                          top: `${Math.random() * 100}%`,
-                          opacity: Math.random() * 0.6 + 0.2,
+                          width: star.width,
+                          height: star.height,
+                          left: star.left,
+                          top: star.top,
+                          opacity: star.opacity,
                         }}
                       />
                     ))}
                     {/* Bigger stars */}
-                    {[...Array(8)].map((_, i) => (
+                    {frontBigStars.map((star, i) => (
                       <div
                         key={`big-${i}`}
                         className="absolute"
                         style={{
-                          left: `${Math.random() * 100}%`,
-                          top: `${Math.random() * 100}%`,
+                          left: star.left,
+                          top: star.top,
                         }}
                       >
                         <svg width="8" height="8" viewBox="0 0 8 8" className="text-primary/60">
@@ -346,27 +392,27 @@ export function Hero() {
                 <div className="card-face card-back p-0 bg-gradient-to-br from-[#2a3f5f] via-[#1a2840] to-[#0f1a2e] rounded-[2rem]">
                   {/* Starfield background */}
                   <div className="absolute inset-0">
-                    {[...Array(60)].map((_, i) => (
+                    {backStars.map((star, i) => (
                       <div
                         key={i}
                         className="absolute rounded-full bg-primary"
                         style={{
-                          width: Math.random() > 0.8 ? '2px' : '1px',
-                          height: Math.random() > 0.8 ? '2px' : '1px',
-                          left: `${Math.random() * 100}%`,
-                          top: `${Math.random() * 100}%`,
-                          opacity: Math.random() * 0.6 + 0.2,
+                          width: star.width,
+                          height: star.height,
+                          left: star.left,
+                          top: star.top,
+                          opacity: star.opacity,
                         }}
                       />
                     ))}
                     {/* Bigger stars */}
-                    {[...Array(6)].map((_, i) => (
+                    {backBigStars.map((star, i) => (
                       <div
                         key={`big-${i}`}
                         className="absolute"
                         style={{
-                          left: `${Math.random() * 100}%`,
-                          top: `${Math.random() * 100}%`,
+                          left: star.left,
+                          top: star.top,
                         }}
                       >
                         <svg width="8" height="8" viewBox="0 0 8 8" className="text-primary/60">

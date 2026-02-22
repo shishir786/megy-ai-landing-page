@@ -31,8 +31,37 @@ export interface AuthResponse {
     firstName: string;
     lastName: string;
     phone: string;
+    referralCode?: string;
+    fullname?: string;
   };
   message?: string;
+  success?: boolean;
+}
+
+export interface AuthProfileResponse {
+  statusCode: number;
+  data: {
+    user: {
+      _id: string;
+      email: string;
+      fullname: string;
+      mobile: string;
+      avatar: string;
+      isPremiumMember: boolean;
+      role: string;
+      isBlocked: boolean;
+      isEmailVerified: boolean;
+      subscriptionStatus: string;
+      isLifetime: boolean;
+      referralCode: string;
+      successfulReferrals: number;
+      totalCommissionEarned: number;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+  message: string;
+  success: boolean;
 }
 
 // Auth service methods
@@ -110,6 +139,24 @@ export const authService = {
    */
   resendResetOTP: async (email: string): Promise<AuthResponse> => {
     const response = await apiClient.post<AuthResponse>('/auth/resend-otp', { email });
+    return response.data;
+  },
+
+  /**
+   * Get user profile
+   * Endpoint: GET /auth/me
+   */
+  getProfile: async (): Promise<AuthProfileResponse> => {
+    const response = await apiClient.get<AuthProfileResponse>('/auth/me');
+    return response.data;
+  },
+
+  /**
+   * Logout user
+   * Endpoint: POST /auth/logout
+   */
+  logout: async (): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/logout');
     return response.data;
   },
 };

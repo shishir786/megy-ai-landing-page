@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 import { ClaimProvider } from "@/contexts/ClaimContext";
+import { AuthProvider } from "@/contexts/AuthContext";
 import { ClaimModal } from "@/components/modals/ClaimModal";
 
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
@@ -39,10 +40,12 @@ export default function RootLayout({
         className={`${playfair.variable} ${jakarta.variable} celestial-bg text-slate-300 font-sans selection:bg-primary/30 tracking-tight leading-relaxed overflow-x-hidden`}
       >
         <SmoothScroll>
-          <ClaimProvider>
-            {children}
-            <ClaimModal />
-          </ClaimProvider>
+          <AuthProvider>
+            <ClaimProvider>
+              {children}
+              <ClaimModal />
+            </ClaimProvider>
+          </AuthProvider>
         </SmoothScroll>
       </body>
     </html>

@@ -62,7 +62,7 @@ export function Navbar() {
               className="hover:text-primary transition-colors"
               href="/referal-code"
             >
-              referal code
+              Referral Code
             </Link>
           )}
           <button
@@ -129,7 +129,7 @@ export function Navbar() {
               href="/referal-code"
               onClick={toggleMenu}
             >
-              referal code
+              Referral Code
             </Link>
           )}
           <button

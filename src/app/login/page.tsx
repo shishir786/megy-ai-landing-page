@@ -2,7 +2,7 @@
 
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authService } from "@/services/authService";
 import { useAuth } from "@/contexts/AuthContext";
@@ -16,6 +16,15 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Pre-fill email if it was remembered
+  useEffect(() => {
+    const savedEmail = localStorage.getItem("remembered_email");
+    if (savedEmail) {
+      setEmail(savedEmail);
+      setRememberMe(true);
+    }
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -23,15 +32,23 @@ export default function LoginPage() {
 
     try {
       // Call login API
-      const response = await authService.login({ email, password });
+      const response = await authService.login({ email, password, rememberMe });
+
+      // Persist email if rememberMe is checked
+      if (rememberMe) {
+        localStorage.setItem("remembered_email", email);
+      } else {
+        localStorage.removeItem("remembered_email");
+      }
 
       console.log("Login successful:", response);
 
       // Refresh profile to update global auth state
       await refreshProfile();
 
-      // Redirect to dashboard or home after successful login
-      router.push("/");
+      // Force a full page reload to home to ensure all client-side caches and
+      // cookie states are properly synchronized across all components (like Navbar)
+      window.location.href = "/";
     } catch (err: any) {
       const errorMessage = err.response?.data?.message || err.message || "Login failed. Please try again.";
       setError(errorMessage);

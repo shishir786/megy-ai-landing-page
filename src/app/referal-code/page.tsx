@@ -101,7 +101,7 @@ export default function ReferralCodePage() {
 
             {/* Right: Referral Code Box */}
             <div className="flex flex-col items-center justify-center p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] bg-background-dark/50 border border-primary/20 shadow-[0_0_50px_rgba(212,175,55,0.05)] text-center group transition-all hover:border-primary/40 min-w-0">
-              <p className="text-slate-500 uppercase tracking-[0.3em] text-[10px] font-black mb-4 md:mb-6">Your Referal Code</p>
+              <p className="text-slate-500 uppercase tracking-[0.3em] text-[10px] font-black mb-4 md:mb-6">Your Referral Code</p>
 
               <div className="relative mb-6 md:mb-8 w-full flex justify-center overflow-hidden">
                 <span className="text-[clamp(2rem,10vw,3.5rem)] font-mono text-primary font-bold tracking-tighter drop-shadow-[0_0_15px_rgba(212,175,55,0.3)] whitespace-nowrap px-2">

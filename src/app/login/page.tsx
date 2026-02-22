@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authService } from "@/services/authService";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { refreshProfile } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
@@ -24,6 +26,9 @@ export default function LoginPage() {
       const response = await authService.login({ email, password });
 
       console.log("Login successful:", response);
+
+      // Refresh profile to update global auth state
+      await refreshProfile();
 
       // Redirect to dashboard or home after successful login
       router.push("/");

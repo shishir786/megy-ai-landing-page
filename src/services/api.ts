@@ -3,6 +3,10 @@ import axios from 'axios';
 // Base URL for the API
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
+if (typeof window !== 'undefined') {
+  console.log('API Base URL Initialize:', BASE_URL);
+}
+
 // Create axios instance with default config
 const apiClient = axios.create({
   baseURL: BASE_URL,

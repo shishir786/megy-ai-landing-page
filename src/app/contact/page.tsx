@@ -186,7 +186,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">Email Us</h3>
-                    <p className="text-slate-400 text-sm">meggycard@gmail.com</p>
+                    <p className="text-slate-400 text-sm">ivan@megyai.com</p>
                   </div>
                 </div>
               </div>

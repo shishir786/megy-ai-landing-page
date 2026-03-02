@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { BiLogoPlayStore } from "react-icons/bi";
 import { FaApple } from "react-icons/fa";
+import { IoClose, IoRocketOutline } from "react-icons/io5";
 
 export function AppDownload() {
   const sectionRef = useScrollReveal() as React.RefObject<HTMLDivElement>;
+  const [showComingSoon, setShowComingSoon] = useState(false);
 
   return (
     <section ref={sectionRef} className="py-20 relative bg-transparent">
@@ -54,14 +57,14 @@ export function AppDownload() {
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-6 relative z-10">
-                <button className="flex items-center gap-3 bg-[#0B1221] border border-white/10 hover:border-primary/40 px-6 py-3 rounded-xl transition-all hover:-translate-y-1 group">
+                <button onClick={() => setShowComingSoon(true)} className="flex items-center gap-3 bg-[#0B1221] border border-white/10 hover:border-primary/40 px-6 py-3 rounded-xl transition-all hover:-translate-y-1 group">
                     <FaApple className="text-3xl text-slate-300 group-hover:text-white transition-colors" />
                     <div className="text-left">
                         <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Download on the</div>
                         <div className="text-white font-bold text-sm">App Store</div>
                     </div>
                 </button>
-                <button className="flex items-center gap-3 bg-[#0B1221] border border-white/10 hover:border-primary/40 px-6 py-3 rounded-xl transition-all hover:-translate-y-1 group">
+                <button onClick={() => setShowComingSoon(true)} className="flex items-center gap-3 bg-[#0B1221] border border-white/10 hover:border-primary/40 px-6 py-3 rounded-xl transition-all hover:-translate-y-1 group">
                     <BiLogoPlayStore className="text-3xl text-slate-300 group-hover:text-white transition-colors" />
                     <div className="text-left">
                         <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Get it on</div>
@@ -71,6 +74,50 @@ export function AppDownload() {
             </div>
         </div>
       </div>
+
+      {/* Coming Soon Modal */}
+      {showComingSoon && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          onClick={() => setShowComingSoon(false)}
+        >
+          <div
+            className="relative w-full max-w-sm bg-zinc-900 rounded-2xl p-8 border border-white/10 overflow-hidden shadow-2xl text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Glow accent */}
+            <div className="absolute -top-16 -right-16 w-40 h-40 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-16 -left-16 w-40 h-40 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Close button */}
+            <button
+              onClick={() => setShowComingSoon(false)}
+              className="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors"
+              aria-label="Close"
+            >
+              <IoClose className="text-xl" />
+            </button>
+
+            <div className="flex justify-center mb-5">
+              <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <IoRocketOutline className="text-3xl text-primary" />
+              </div>
+            </div>
+
+            <h3 className="text-xl font-display italic text-white mb-2">Application Not Launched Yet</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Our mobile app is currently under development. Stay tuned — we&apos;ll notify you as soon as it&apos;s live!
+            </p>
+
+            <button
+              onClick={() => setShowComingSoon(false)}
+              className="mt-6 w-full bg-primary/10 hover:bg-primary/20 border border-primary/20 hover:border-primary/40 text-primary px-4 py-3 rounded-xl font-bold text-sm transition-all uppercase tracking-wider"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

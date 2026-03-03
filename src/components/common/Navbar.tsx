@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { useClaim } from "@/contexts/ClaimContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -10,6 +11,7 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { openClaimModal } = useClaim();
   const { isLoggedIn, user } = useAuth();
+  const router = useRouter();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -66,7 +68,7 @@ export function Navbar() {
             </Link>
           )}
           <button
-            onClick={openClaimModal}
+            onClick={() => isLoggedIn ? openClaimModal() : router.push("/login")}
             className="bg-white/5 border border-primary/30 px-8 py-2.5 rounded-full hover:bg-primary hover:text-black transition-all duration-500 uppercase cursor-pointer"
           >
             Pre-Order
@@ -133,7 +135,7 @@ export function Navbar() {
             </Link>
           )}
           <button
-            onClick={openClaimModal}
+            onClick={() => isLoggedIn ? openClaimModal() : router.push("/login")}
             className="bg-primary text-black px-10 py-3 rounded-full font-bold uppercase tracking-[0.2em] mt-4"
           >
             Pre-Order

@@ -4,26 +4,22 @@ import { createContext, useContext, useState, ReactNode } from "react";
 import { paymentService } from "@/services/paymentService";
 
 interface ClaimContextType {
-  isModalOpen: boolean;
-  openClaimModal: () => void;
-  closeClaimModal: () => void;
   isLoading: boolean;
+  isModalOpen: boolean;
   error: string;
   handleClaim: (referralCode?: string) => Promise<void>;
+  openClaimModal: () => void;
+  closeClaimModal: () => void;
 }
 
 const ClaimContext = createContext<ClaimContextType | undefined>(undefined);
 
 export function ClaimProvider({ children }: { children: ReactNode }) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState("");
 
-  const openClaimModal = () => {
-    setIsModalOpen(true);
-    setError("");
-  };
-
+  const openClaimModal = () => setIsModalOpen(true);
   const closeClaimModal = () => {
     setIsModalOpen(false);
     setError("");
@@ -54,12 +50,12 @@ export function ClaimProvider({ children }: { children: ReactNode }) {
   return (
     <ClaimContext.Provider
       value={{
-        isModalOpen,
-        openClaimModal,
-        closeClaimModal,
         isLoading,
+        isModalOpen,
         error,
         handleClaim,
+        openClaimModal,
+        closeClaimModal,
       }}
     >
       {children}

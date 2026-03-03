@@ -14,6 +14,7 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [language, setLanguage] = useState<"English" | "German" | "Slovenian">("English");
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [modalMessage, setModalMessage] = useState("");
@@ -40,6 +41,7 @@ export default function SignupPage() {
         email,
         mobile: phone,
         password,
+        language,
       });
 
       console.log("Signup successful:", response);
@@ -143,6 +145,31 @@ export default function SignupPage() {
                 className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-primary/50 focus:bg-white/10 transition-all"
                 placeholder="+1 (555) 000-0000"
               />
+            </div>
+
+            {/* Language Selection */}
+            <div className="space-y-2">
+              <label htmlFor="language" className="block text-slate-300 text-sm font-medium">
+                Preferred Language
+              </label>
+              <div className="relative">
+                <select
+                  id="language"
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value as any)}
+                  required
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary/50 focus:bg-white/10 transition-all appearance-none cursor-pointer"
+                >
+                  <option value="English" className="bg-[#121212] text-white">English</option>
+                  <option value="German" className="bg-[#121212] text-white">German</option>
+                  <option value="Slovenian" className="bg-[#121212] text-white">Slovenian</option>
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+              </div>
             </div>
 
             {/* Password Input */}

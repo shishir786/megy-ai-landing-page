@@ -7,7 +7,6 @@ import { useClaim } from "@/contexts/ClaimContext";
 export function ClaimModal() {
   const { isModalOpen, closeClaimModal, handleClaim, isLoading, error } = useClaim();
   const [referralCode, setReferralCode] = useState("");
-
   if (!isModalOpen) return null;
 
   const onSubmit = () => {

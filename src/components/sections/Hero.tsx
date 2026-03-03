@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useClaim } from "@/contexts/ClaimContext";
+import { useAuth } from "@/contexts/AuthContext";
+import { useRouter } from "next/navigation";
 
 interface StarData {
   width: string;
@@ -19,7 +21,9 @@ interface BigStarData {
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const { openClaimModal } = useClaim();
+  const { openClaimModal, isLoading: isClaiming } = useClaim();
+  const { isLoggedIn } = useAuth();
+  const router = useRouter();
 
   const [frontStars, setFrontStars] = useState<StarData[]>([]);
   const [frontBigStars, setFrontBigStars] = useState<BigStarData[]>([]);
@@ -109,10 +113,11 @@ export function Hero() {
             </p>
             <div className="flex flex-col sm:flex-row gap-8 items-center">
               <button
-                onClick={openClaimModal}
-                className="bg-gold-gradient text-black px-14 py-6 rounded-full font-extrabold text-sm hover:shadow-[0_0_80px_rgba(212,175,55,0.5)] transition-all transform hover:-translate-y-1 uppercase tracking-[0.25em] cursor-pointer relative z-30"
+                onClick={() => isLoggedIn ? openClaimModal() : router.push("/login")}
+                disabled={isClaiming}
+                className="bg-gold-gradient text-black px-14 py-6 rounded-full font-extrabold text-sm hover:shadow-[0_0_80px_rgba(212,175,55,0.5)] transition-all transform hover:-translate-y-1 uppercase tracking-[0.25em] cursor-pointer relative z-30 disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                Claim Your Artifact — €400
+                {isClaiming ? "Processing..." : "Claim Your Artifact — €400"}
               </button>
               <div className="flex flex-col">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-slate-500 font-bold mb-1">

@@ -13,6 +13,7 @@ export interface SignupRequest {
   email: string;
   mobile: string;
   password: string;
+  language: "English" | "German" | "Slovenian";
 }
 
 export interface VerifyOTPRequest {

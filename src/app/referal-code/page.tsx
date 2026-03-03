@@ -147,8 +147,8 @@ export default function ReferralCodePage() {
         </div>
 
         {/* Progress & Stats Section */}
-        <div className="mt-20 space-y-8">
-          {/* Milestone Progress Bar */}
+        {/* <div className="mt-20 space-y-8">
+          {/* Milestone Progress Bar *}
           <div className="ultra-glass p-6 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white/5 relative overflow-hidden">
              <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 gap-4">
                <div>
@@ -163,9 +163,9 @@ export default function ReferralCodePage() {
                </div>
              </div>
 
-             {/* Progress Bar Container */}
+             {/* Progress Bar Container *}
              <div className="relative h-6 bg-white/5 rounded-full p-1 border border-white/5 flex items-center">
-                {/* Milestone Markers */}
+                {/* Milestone Markers *}
                 <div className="absolute inset-0 flex justify-between px-2 items-center z-10 pointer-events-none">
                   {[...Array(11)].map((_, i) => (
                     <div
@@ -178,20 +178,20 @@ export default function ReferralCodePage() {
                 </div>
 
                 <div className="relative w-full h-full rounded-full overflow-hidden">
-                  {/* Glow layer */}
+                  {/* Glow layer *}
                   <div
                     className="absolute inset-y-0 left-0 bg-primary/40 blur-xl transition-all duration-1000 ease-out"
                     style={{ width: `${Math.min(((stats?.successfulReferrals || 0) / 10) * 100, 100)}%` }}
                   ></div>
 
-                  {/* Active progress */}
+                  {/* Active progress *}
                   <div
                     className="absolute inset-y-0 left-0 bg-gold-gradient transition-all duration-1000 ease-out"
                     style={{ width: `${Math.min(((stats?.successfulReferrals || 0) / 10) * 100, 100)}%` }}
                   >
                     <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.4)_50%,transparent_100%)] animate-shimmer"></div>
 
-                    {/* Progress Head Glow */}
+                    {/* Progress Head Glow *}
                     <div className="absolute right-0 top-0 bottom-0 w-4 bg-primary blur-md animate-pulse"></div>
                     <div className="absolute right-0 top-0 bottom-0 w-1 bg-white/80 shadow-[0_0_15px_rgba(255,255,255,0.8)]"></div>
                   </div>
@@ -229,7 +229,9 @@ export default function ReferralCodePage() {
                 </div>
              </div>
           </div>
-        </div>
+        </div> */}
+
+
       </div>
 
       <Footer />

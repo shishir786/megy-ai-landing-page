@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Membership } from "@/components/sections/Membership";
 import { Referral } from "@/components/sections/Referral";
 import { Ecosystem } from "@/components/sections/Ecosystem";
+import { VideoIntro } from "@/components/sections/VideoIntro";
 import { Reservation } from "@/components/sections/Reservation";
 import { FoundingMember } from "@/components/sections/FoundingMember";
 import { AppDownload } from "@/components/sections/AppDownload";
@@ -20,7 +21,8 @@ export default function Home() {
       <Referral />
       <Ecosystem />
       <Reservation />
-      <FoundingMember />
+      {/* <FoundingMember /> */}
+      <VideoIntro />
       <AppDownload />
       <Footer />
       <ChatWidget />

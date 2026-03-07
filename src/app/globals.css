@@ -91,16 +91,13 @@
   perspective: 2000px;
   width: 100%;
   max-width: 550px;
-  height: 250px; /* Adjusted for landscape mobile */
+  aspect-ratio: 1.58 / 1;
+  height: auto;
   position: relative;
   z-index: 20;
 }
 
-@media (min-width: 768px) {
-  .card-container-3d {
-    height: 350px; /* Adjusted for landscape desktop */
-  }
-}
+/* Removed fixed desktop height to allow aspect-ratio to handle scaling */
 
 .card-inner-3d {
   position: relative;

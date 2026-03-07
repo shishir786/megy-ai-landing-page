@@ -90,15 +90,15 @@
 .card-container-3d {
   perspective: 2000px;
   width: 100%;
-  max-width: 380px;
-  height: 450px; /* Reduced for better mobile fit */
+  max-width: 550px;
+  height: 250px; /* Adjusted for landscape mobile */
   position: relative;
-  z-index: 20; /* Ensure on top */
+  z-index: 20;
 }
 
 @media (min-width: 768px) {
   .card-container-3d {
-    height: 580px;
+    height: 350px; /* Adjusted for landscape desktop */
   }
 }
 
@@ -129,11 +129,9 @@
 
 .card-back {
   transform: rotatey(180deg);
-  background: #08080a;
 }
 
 .card-front {
-  background: #08080a;
 }
 
 .flower-of-life-glow {

@@ -6,6 +6,7 @@ import { Footer } from "@/components/common/Footer";
 import { useState } from "react";
 import { contactService } from "@/services/contactService";
 import { Modal } from "@/components/Modal";
+import { AiFillTikTok } from "react-icons/ai";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -226,28 +227,22 @@ export default function ContactPage() {
                 <h3 className="text-white font-semibold mb-4">Follow Us</h3>
                 <div className="flex gap-3">
                   <a
-                    href="#"
+                    href="https://www.tiktok.com/@futurewithmegy"
                     className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary/20 hover:border-primary/30 transition-all"
                   >
-                    <span className="material-symbols-outlined text-slate-400 text-xl">
-                      link
-                    </span>
+                    <AiFillTikTok />
                   </a>
                   <a
-                    href="#"
+                    href="https://www.tiktok.com/@megy.usa"
                     className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary/20 hover:border-primary/30 transition-all"
                   >
-                    <span className="material-symbols-outlined text-slate-400 text-xl">
-                      link
-                    </span>
+                    <AiFillTikTok />
                   </a>
                   <a
-                    href="#"
+                    href="https://www.tiktok.com/@megygem"
                     className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary/20 hover:border-primary/30 transition-all"
                   >
-                    <span className="material-symbols-outlined text-slate-400 text-xl">
-                      link
-                    </span>
+                    <AiFillTikTok />
                   </a>
                 </div>
               </div>

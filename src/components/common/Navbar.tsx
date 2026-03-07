@@ -47,7 +47,7 @@ export function Navbar() {
             className="hover:text-primary transition-colors"
             href="/#referral"
           >
-            Referral
+            Pathway
           </Link>
           <Link
             className="hover:text-primary transition-colors"
@@ -64,7 +64,7 @@ export function Navbar() {
               className="hover:text-primary transition-colors"
               href="/referal-code"
             >
-              Referral Code
+              Profile
             </Link>
           )}
           <button

@@ -36,7 +36,7 @@ export function VideoIntro() {
                   src="/intro.mp4"
                   className="w-full h-full object-cover"
                   controls
-                  poster="/video-poster.jpg"
+                  poster="/video-poster.png"
                 >
                   Your browser does not support the video tag.
                 </video>

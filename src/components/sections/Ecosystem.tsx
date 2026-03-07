@@ -56,18 +56,18 @@ export function Ecosystem() {
           <div className="lg:w-1/2 relative">
             <div className="absolute -inset-20 bg-primary/5 rounded-full blur-[140px] reveal-delay-100 fade-in"></div>
             <div className="grid grid-cols-2 gap-8 items-start">
-              <div className="rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] transform hover:-translate-y-6 transition-all duration-1000 reveal reveal-delay-200">
+              <div className="rounded-[1rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] transform hover:-translate-y-6 transition-all duration-1000 reveal reveal-delay-200">
                 <img
                   alt="Ethereal Tarot"
                   className="w-full grayscale hover:grayscale-0 transition-all duration-1000 scale-105"
-                  src="mockup1.png"
+                  src="mockup1.jpg"
                 />
               </div>
-              <div className="rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] mt-24 transform hover:-translate-y-6 transition-all duration-1000 reveal reveal-delay-400">
+              <div className="rounded-[1rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] mt-24 transform hover:-translate-y-6 transition-all duration-1000 reveal reveal-delay-400">
                 <img
                   alt="App Interface"
                   className="w-full grayscale hover:grayscale-0 transition-all duration-1000 scale-105"
-                  src="mockup2.png"
+                  src="mockup2.jpg"
                 />
               </div>
             </div>

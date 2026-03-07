@@ -44,7 +44,7 @@ export function Membership() {
           </p>
         </div>
         <div className="bento-grid grid grid-cols-12 gap-6">
-          <div className="col-span-12 lg:col-span-7 ultra-glass rounded-4xl p-8 lg:p-16 flex flex-col justify-between group interactive-bento-card border-white/5 transition-all duration-700 reveal reveal-delay-100">
+          <div className="col-span-12 lg:col-span-6 ultra-glass rounded-4xl p-8 lg:p-12 flex flex-col justify-between group interactive-bento-card border-white/5 transition-all duration-700 reveal reveal-delay-100">
             <div className="card-glow"></div>
             <div className="border-glow"></div>
             <div className="relative z-10">
@@ -67,43 +67,7 @@ export function Membership() {
               </span>
             </div>
           </div>
-          <div className="col-span-12 lg:col-span-5 ultra-glass rounded-4xl p-8 lg:p-12 hover:bg-white/[0.03] transition-all border-white/5 group interactive-bento-card reveal reveal-delay-200">
-            <div className="card-glow"></div>
-            <div className="border-glow"></div>
-            <div className="relative z-10">
-              <div className="w-16 h-16 rounded-2xl bg-white/5 border border-primary/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                <span className="material-symbols-outlined text-primary !text-3xl">
-                  account_balance_wallet
-                </span>
-              </div>
-              <h3 className="font-display text-3xl text-white mb-4 italic">
-                The Refund Protocol
-              </h3>
-              <p className="text-slate-400 font-light leading-relaxed">
-                Once 10 seekers join through your signature, your initial
-                contribution is reimbursed in full. Access becomes your asset.
-              </p>
-            </div>
-          </div>
-          <div className="col-span-12 lg:col-span-5 ultra-glass rounded-4xl p-8 lg:p-12 hover:bg-white/[0.03] transition-all border-white/5 group interactive-bento-card reveal reveal-delay-300">
-            <div className="card-glow"></div>
-            <div className="border-glow"></div>
-            <div className="relative z-10">
-              <div className="w-16 h-16 rounded-2xl bg-white/5 border border-primary/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                <span className="material-symbols-outlined text-primary !text-3xl">
-                  auto_graph
-                </span>
-              </div>
-              <h3 className="font-display text-3xl text-white mb-4 italic">
-                Perpetual Yield
-              </h3>
-              <p className="text-slate-400 font-light leading-relaxed">
-                Beyond your 10th referral, receive a 5% commission on every soul
-                that joins the constellation via your network.
-              </p>
-            </div>
-          </div>
-          <div className="col-span-12 lg:col-span-7 ultra-glass rounded-4xl p-8 lg:p-12 flex items-center justify-center border-white/5 group interactive-bento-card overflow-hidden reveal reveal-delay-400">
+          <div className="col-span-12 lg:col-span-6 ultra-glass rounded-4xl p-8 lg:p-12 flex items-center justify-center border-white/5 group interactive-bento-card overflow-hidden reveal reveal-delay-400">
             <div className="card-glow"></div>
             <div className="border-glow"></div>
             <div className="grid grid-cols-3 gap-8 w-full text-center relative z-10">

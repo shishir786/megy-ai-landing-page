@@ -81,6 +81,10 @@ export function Hero() {
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(212,175,55,0.6)]"></span>
                   Access to all future AI features
                 </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(212,175,55,0.6)]"></span>
+                  Try Megy AI free for first 5 days.
+                </li>
               </ul>
             </div>
             <p className="max-w-xl text-sm text-slate-500 mb-12 italic border-l-2 border-primary/30 pl-4">

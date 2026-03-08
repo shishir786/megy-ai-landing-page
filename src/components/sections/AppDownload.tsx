@@ -52,8 +52,11 @@ export function AppDownload() {
             <h2 className="font-display text-4xl text-white mb-6 relative z-10">
                 The Constellation in Your Pocket
             </h2>
-            <p className="text-slate-400 text-lg font-light mb-10 relative z-10">
+            <p className="text-slate-400 text-lg font-light mb-5 relative z-10">
                 Access your neural natal charts and daily rituals anywhere.
+            </p>
+            <p className="text-slate-400 text-lg font-light mb-5 relative z-10">
+                Try Megy AI free for first 5 days.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-6 relative z-10">

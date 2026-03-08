@@ -83,7 +83,11 @@ export function Hero() {
                 </li>
                 <li className="flex items-center gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(212,175,55,0.6)]"></span>
-                  Try Megy AI free for first 5 days.
+                  Try Megy AI free for first 5 days
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(212,175,55,0.6)]"></span>
+                  AI Analyze Your Pet
                 </li>
               </ul>
             </div>

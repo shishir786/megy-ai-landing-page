@@ -135,9 +135,6 @@ export function Hero() {
                 {/* FRONT SIDE */}
                 <div className="card-face card-front p-0">
                   <div className="absolute top-4 sm:top-6 right-4 sm:right-6 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-md border border-primary/40 z-20">
-                    <span className="text-primary text-[9px] sm:text-[11px] uppercase tracking-[0.2em] font-black">
-                      Founders Edition
-                    </span>
                   </div>
                   <img
                     src="/cardFront.jpeg"

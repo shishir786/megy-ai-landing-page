@@ -22,6 +22,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { ClaimModal } from "@/components/modals/ClaimModal";
 
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import Script from "next/script";
 
 export default function RootLayout({
   children,
@@ -39,6 +40,20 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${jakarta.variable} celestial-bg text-slate-300 font-sans selection:bg-primary/30 tracking-tight leading-relaxed overflow-x-hidden`}
       >
+        {/* Google Analytics */}
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-X43WPN1GVN"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-X43WPN1GVN');
+          `}
+        </Script>
         <SmoothScroll>
           <AuthProvider>
             <ClaimProvider>

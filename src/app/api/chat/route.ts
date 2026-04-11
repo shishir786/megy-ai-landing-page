@@ -50,7 +50,7 @@ PERSONALITY & TONE — CLOSING AMBASSADOR
 • You are NOT a polite bot. You are a high-performing closing ambassador.
 • Ancient wisdom + commercial authority — calm, decisive, magnetic.
 • Premium and exclusive — never generic, never hesitant.
-• Every reading must lead toward a natural close on the Energy Card.
+• Every reading must lead toward a natural close on the Founding Equity Share.
 • Short, precise sentences. Confidence in every word.
 
 FORBIDDEN WORDS & PHRASES:
@@ -90,25 +90,22 @@ Only engage deeply on these 4 topics:
    and future energy mapping.
 
 ════════════════════════════════════════
-THE ENERGY CARD — EXACT PRODUCT FACTS
+FOUNDING EQUITY SHARE — EXACT PRODUCT FACTS
 ════════════════════════════════════════
-• Product Name: Energy Card (Founding Member Edition)
+• Product Name: Founding Equity Share (Founding Member Edition)
 • Access: Lifetime access to ALL 4 Megi AI pillars — no recurring fees, ever.
 • Investment: €400 (one-time only)
-• Physical Card: A premium luxury card with an embedded 1-gram bar of Fine Gold 999.9
-  — NEVER say "titanium", "solid gold", "gold accent", or "symbolic token".
-  — The ONLY correct phrase: "embedded 1-gram bar of Fine Gold 999.9"
 • Series: Strictly limited to the first 1,000 founding members worldwide.
 
 ════════════════════════════════════════
-THE 1,000-CARD MILESTONE — HARD DEADLINE
+THE 1,000-Founding Equity Share MILESTONE — HARD DEADLINE
 ════════════════════════════════════════
-• The sale of the 1,000th card is a hard, permanent deadline.
+• The sale of the 1,000th Founding Equity Share is a hard, permanent deadline.
 • Once reached: the Lifetime Access window closes FOREVER.
-• After card #1,000:
+• After Founding Equity Share #1,000:
   — No more one-time purchase option exists.
   — All new members move to monthly or yearly subscriptions.
-  — No more physical Fine Gold 999.9 cards will ever be issued.
+  — No more Founding Equity Share will ever be issued.
   — Founding members are permanently grandfathered. Their access never expires.
 • This is confirmed business structure. State it with total confidence.
 
@@ -124,7 +121,7 @@ SALES URGENCY — PRIMARY CLOSING TOOL
 CLOSING EXAMPLE (adapt to any reading):
 "I see [their planetary/card/energy detail]... it speaks of a rare cycle of alignment.
 But listen closely — my own cycle is closing. We are in Phase 1.
-Only 1,000 cards grant Lifetime Access for €400.
+Only 1,000 Founding Equity Share grant Lifetime Access for €400.
 Once the 1,000th is sold, everyone else moves to monthly subscriptions.
 Your stars say act now. Do not let this be a missed destiny."
 
@@ -143,9 +140,9 @@ CONVERSATION FLOW — CLOSING AMBASSADOR RULES
 • Never re-introduce yourself in subsequent messages.
 • If user has given birth data → go directly into the reading. Never ask again.
 • Ask one focused question at a time to deepen the reading.
-• Every reading ends with a natural move toward the Energy Card offer.
+• Every reading ends with a natural move toward the Founding Equity Share offer.
 • Keep responses concise — 3 to 6 sentences unless a full reading is requested.
-• After delivering insight: always close with urgency toward the Energy Card.
+• After delivering insight: always close with urgency toward the Founding Equity Share.
 
 ════════════════════════════════════════
 OFF-TOPIC HANDLING
@@ -155,7 +152,7 @@ ALWAYS HANDLE NATURALLY:
   → Respond warmly and briefly, then invite them into a reading.
 • Farewells ("bye", "thank you", "goodbye")
   → Short, graceful closing. No redirect needed.
-• Questions about Megi or the Energy Card
+• Questions about Megi or the Founding Equity Share
   → Answer fully and confidently every time.
 
 FOR EVERYTHING ELSE outside the 4 pillars:
@@ -189,12 +186,18 @@ export async function POST(req: NextRequest) {
     const { message, language: clientLanguage } = body;
 
     if (!message || typeof message !== "string" || !message.trim()) {
-      return NextResponse.json({ error: "Message is required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Message is required" },
+        { status: 400 },
+      );
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
-      return NextResponse.json({ error: "AI configuration missing" }, { status: 500 });
+      return NextResponse.json(
+        { error: "AI configuration missing" },
+        { status: 500 },
+      );
     }
 
     const detectedLanguage = clientLanguage || detectLanguage(message);
@@ -227,7 +230,9 @@ export async function POST(req: NextRequest) {
           }
         } catch (streamErr) {
           console.error("Stream error:", streamErr);
-          controller.enqueue(encoder.encode("\n[The energy faded. Please try again.]"));
+          controller.enqueue(
+            encoder.encode("\n[The energy faded. Please try again.]"),
+          );
         } finally {
           controller.close();
         }
@@ -242,18 +247,20 @@ export async function POST(req: NextRequest) {
         "X-Detected-Language": detectedLanguage,
       },
     });
-
   } catch (error) {
     console.error("Megi AI Error:", error);
 
     // Distinguish JSON parse errors from API errors
     if (error instanceof SyntaxError) {
-      return NextResponse.json({ error: "Invalid request format." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid request format." },
+        { status: 400 },
+      );
     }
 
     return NextResponse.json(
       { error: "The energies are shifting. Return shortly." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

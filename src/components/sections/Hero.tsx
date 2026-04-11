@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useClaim } from "@/contexts/ClaimContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
+import apiClient from "@/services/api";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -11,6 +12,24 @@ export function Hero() {
   const { openClaimModal, isLoading: isClaiming } = useClaim();
   const { isLoggedIn } = useAuth();
   const router = useRouter();
+
+  const [remaining, setRemaining] = useState<number>(942);
+  const [total, setTotal] = useState<number>(1000);
+
+  useEffect(() => {
+    const fetchRemainingCards = async () => {
+      try {
+        const response = await apiClient.get("/payments/energy-card/remaining");
+        if (response.data?.success && response.data?.data) {
+          setRemaining(response.data.data.remaining);
+          setTotal(response.data.data.total);
+        }
+      } catch (error) {
+        console.error("Failed to fetch remaining energy cards:", error);
+      }
+    };
+    fetchRemainingCards();
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -123,7 +142,7 @@ export function Hero() {
                     Availability status
                   </span>
                   <span className="text-white text-sm font-bold tracking-widest">
-                    942 / 1000 LEFT
+                    {remaining} / {total} LEFT
                   </span>
                 </div>
               </div>
